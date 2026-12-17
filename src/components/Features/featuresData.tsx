@@ -35,6 +35,8 @@ const featuresData: Feature[] = [
       </svg>
     ),
     title: "ERP Solutions",
+    slug: "erp",
+    category: "product",
     paragraph:
       "Kami menyediakan layanan implementasi dan kustomisasi Enterprise Resource Planning (ERP) yang terintegrasi. Solusi kami membantu bisnis Anda mengelola keuangan, SDM, rantai pasok, dan operasional secara real-time, meningkatkan efisiensi dan pengambilan keputusan strategis.",
   },
@@ -65,6 +67,8 @@ const featuresData: Feature[] = [
       </svg>
     ),
     title: "IT Support",
+    slug: "it-support",
+    category: "service",
     paragraph:
       "Layanan IT Support 24/7 kami siap membantu menyelesaikan masalah teknis, mulai dari perangkat keras, jaringan, hingga perangkat lunak. Tim ahli kami memastikan operasional bisnis Anda tetap berjalan lancar dengan respons cepat dan solusi preventif yang handal.",
   },
@@ -106,6 +110,8 @@ const featuresData: Feature[] = [
       </svg>
     ),
     title: "Build Apk",
+    slug: "build-apk",
+    category: "service",
     paragraph:
       "Jasa pembuatan dan pengemasan aplikasi Android (APK) dari berbagai platform. Kami mengubah ide aplikasi Anda menjadi file APK yang siap pakai, dioptimalkan untuk performa tinggi, kompatibilitas perangkat luas, dan keamanan data pengguna.",
   },
@@ -144,6 +150,8 @@ const featuresData: Feature[] = [
       </svg>
     ),
     title: "Website Development",
+    slug: "website-development",
+    category: "service",
     paragraph:
       "Layanan pengembangan website profesional yang responsif, cepat, dan SEO-friendly. Kami membangun website custom mulai dari company profile, e-commerce, hingga portal berita, dengan fokus pada user experience (UX) dan keamanan tingkat lanjut.",
   },
@@ -174,6 +182,8 @@ const featuresData: Feature[] = [
       </svg>
     ),
     title: "Graphic Design",
+    slug: "graphic-design",
+    category: "service",
     paragraph:
       "Kami menghadirkan desain grafis kreatif untuk branding, logo, konten media sosial, hingga materi cetak. Tim desainer kami memadukan estetika modern dengan identitas merek Anda, menghasilkan visual yang menarik dan komunikatif untuk audiens target.",
   },
@@ -208,6 +218,8 @@ const featuresData: Feature[] = [
       </svg>
     ),
     title: "Artificial Intelligence (AI)",
+    slug: "artificial-intelligence",
+    category: "service",
     paragraph:
       "Layanan pengembangan solusi AI kustom, termasuk machine learning, natural language processing (NLP), computer vision, dan predictive analytics. Kami membantu bisnis Anda mengotomatisasi proses, menggali wawasan data, dan menciptakan pengalaman cerdas bagi pengguna.",
   },
@@ -265,6 +277,8 @@ const featuresData: Feature[] = [
       </svg>
     ),
     title: "Web3 Development",
+    slug: "web3-development",
+    category: "service",
     paragraph:
       "Kami mengembangkan aplikasi terdesentralisasi (dApps), smart contracts, dan integrasi blockchain untuk berbagai kebutuhan Web3. Mulai dari marketplace NFT, DeFi, hingga solusi tokenisasi, tim kami siap membawa proyek Anda ke ekosistem blockchain yang aman dan inovatif.",
   },
@@ -306,6 +320,8 @@ const featuresData: Feature[] = [
       </svg>
     ),
     title: "Cyber Security",
+    slug: "cyber-security",
+    category: "service",
     paragraph:
       "Layanan keamanan siber menyeluruh, termasuk penetration testing, vulnerability assessment, security audit, dan implementasi sistem keamanan (firewall, IDS/IPS). Kami melindungi aset digital Anda dari ancaman siber, memastikan kerahasiaan, integritas, dan ketersediaan data.",
   },
@@ -370,9 +386,65 @@ const featuresData: Feature[] = [
       </svg>
     ),
     title: "Internet of Things (IoT)",
+    slug: "internet-of-things",
+    category: "service",
     paragraph:
       "Kami mengembangkan solusi IoT yang menghubungkan perangkat fisik ke cloud untuk monitoring dan kontrol cerdas. Layanan mencakup perancangan perangkat keras, pengembangan firmware, platform IoT, hingga integrasi sensor untuk smart home, industri, dan agrikultur.",
   },
+  {
+    id: 10,
+    icon: (
+      <svg
+        width="40"
+        height="40"
+        viewBox="0 0 24 24"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <rect
+          x="3"
+          y="4"
+          width="18"
+          height="6"
+          rx="2"
+          stroke="currentColor"
+          strokeWidth="2"
+        />
+        <rect
+          x="3"
+          y="14"
+          width="18"
+          height="6"
+          rx="2"
+          stroke="currentColor"
+          strokeWidth="2"
+        />
+        <circle cx="7" cy="7" r="1" fill="currentColor" />
+        <circle cx="7" cy="17" r="1" fill="currentColor" />
+        <path
+          d="M11 7H17"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+        <path
+          d="M11 17H17"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+      </svg>
+    ),
+    title: "Virtual Private Server (VPS)",
+    slug: "mafiincloudhost",
+    category: "product",
+    paragraph:
+      "Kami menyediakan layanan Virtual Private Server (VPS) berperforma tinggi dengan uptime terjamin, resource dedicated, dan skalabilitas fleksibel. Didukung penyimpanan NVMe SSD cepat, keamanan jaringan berlapis, serta dukungan teknis 24/7 untuk menjamin kelancaran aplikasi dan bisnis Anda.",
+  },
 ];
+
+export const serviceFeatures: Feature[] = featuresData.filter(
+  (item) => item.category === "service",
+);
 
 export default featuresData;

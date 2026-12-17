@@ -1,4 +1,5 @@
 "use client";
+import { serviceFeatures } from "@/components/Features/featuresData";
 import Image from "next/image";
 import Link from "next/link";
 import { FaInstagram, FaFacebook, FaYoutube, FaTiktok } from "react-icons/fa";
@@ -46,37 +47,42 @@ const Footer = () => {
       <footer className="relative z-10 bg-white pt-16 dark:bg-gray-dark md:pt-20 lg:pt-24">
         <div className="container">
           <div className="-mx-4 flex flex-wrap">
-            <div className="w-full px-4 md:w-1/2 lg:w-4/12 xl:w-5/12">
+            <div className="w-full px-4 md:w-1/2 lg:w-3/12 xl:w-3/12">
               <div className="mb-12 max-w-[360px] lg:mb-16">
-                <Link href="/" className="mb-8 inline-block">
+                <Link href="/" className="mb-6 inline-block">
                   <Image
                     src="/images/logo/MB.png"
-                    alt="logo"
+                    alt="Mafiin Cloud Logo"
                     className="w-24 dark:hidden"
                     width={100}
                     height={30}
                   />
                   <Image
                     src="/images/logo/MB.png"
-                    alt="logo"
+                    alt="Mafiin Cloud Logo"
                     className="hidden w-24 dark:block"
                     width={140}
                     height={30}
                   />
                 </Link>
+                <p className="text-base leading-relaxed text-body-color dark:text-body-color-dark">
+                  Mafiin Cloud (PT Mafiin Solusi Indonesia) menghadirkan solusi
+                  ERP, Cloud VPS, dan layanan teknologi digital terintegrasi
+                  untuk mendukung pertumbuhan bisnis Anda.
+                </p>
               </div>
             </div>
 
             <div className="w-full px-4 sm:w-1/2 md:w-1/2 lg:w-2/12 xl:w-2/12">
               <div className="mb-12 lg:mb-16">
-                <h2 className="mb-10 text-xl font-bold text-black dark:text-white">
+                <h2 className="mb-8 text-xl font-bold text-black dark:text-white">
                   Helpful Links
                 </h2>
                 <ul>
                   <li>
                     <Link
                       href="/about"
-                      className="mb-4 inline-block text-base text-body-color duration-300 hover:text-primary dark:text-body-color-dark dark:hover:text-primary"
+                      className="mb-3 inline-block text-base text-body-color duration-300 hover:text-primary dark:text-body-color-dark dark:hover:text-primary"
                     >
                       About
                     </Link>
@@ -84,15 +90,23 @@ const Footer = () => {
                   <li>
                     <Link
                       href="/products"
-                      className="mb-4 inline-block text-base text-body-color duration-300 hover:text-primary dark:text-body-color-dark dark:hover:text-primary"
+                      className="mb-3 inline-block text-base text-body-color duration-300 hover:text-primary dark:text-body-color-dark dark:hover:text-primary"
                     >
                       Products
                     </Link>
                   </li>
                   <li>
                     <Link
+                      href="/services"
+                      className="mb-3 inline-block text-base text-body-color duration-300 hover:text-primary dark:text-body-color-dark dark:hover:text-primary"
+                    >
+                      Services
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
                       href="/contact"
-                      className="mb-4 inline-block text-base text-body-color duration-300 hover:text-primary dark:text-body-color-dark dark:hover:text-primary"
+                      className="mb-3 inline-block text-base text-body-color duration-300 hover:text-primary dark:text-body-color-dark dark:hover:text-primary"
                     >
                       Contact
                     </Link>
@@ -100,37 +114,88 @@ const Footer = () => {
                 </ul>
               </div>
             </div>
+
+            <div className="w-full px-4 sm:w-1/2 md:w-1/2 lg:w-3/12 xl:w-3/12">
+              <div className="mb-12 lg:mb-16">
+                <h2 className="mb-8 text-xl font-bold text-black dark:text-white">
+                  Services
+                </h2>
+                <ul>
+                  {serviceFeatures.map((service) => (
+                    <li key={service.id}>
+                      <Link
+                        href={`/services/${service.slug}`}
+                        className="mb-3 inline-block text-base text-body-color duration-300 hover:text-primary dark:text-body-color-dark dark:hover:text-primary"
+                      >
+                        {service.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
             <div className="w-full px-4 sm:w-1/2 md:w-1/2 lg:w-2/12 xl:w-2/12">
               <div className="mb-12 lg:mb-16">
-                <h2 className="mb-10 text-xl font-bold text-black dark:text-white">
+                <h2 className="mb-8 text-xl font-bold text-black dark:text-white">
                   Solutions
                 </h2>
                 <ul>
                   <li>
                     <Link
                       href="https://kelolasemuamudah.com"
-                      className="mb-4 inline-block text-base text-body-color duration-300 hover:text-primary dark:text-body-color-dark dark:hover:text-primary"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mb-3 inline-block text-base text-body-color duration-300 hover:text-primary dark:text-body-color-dark dark:hover:text-primary"
                     >
                       Kelola Semua Mudah
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="https://host.mafiincloud.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mb-3 inline-block text-base text-body-color duration-300 hover:text-primary dark:text-body-color-dark dark:hover:text-primary"
+                    >
+                      MafiinCloudHost
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="https://progress-cloud.kelolasemuamudah.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mb-3 inline-block text-base text-body-color duration-300 hover:text-primary dark:text-body-color-dark dark:hover:text-primary"
+                    >
+                      Progress Cloud
                     </Link>
                   </li>
                 </ul>
               </div>
             </div>
 
-            <div className="w-full px-4 md:w-1/2 lg:w-4/12 xl:w-3/12">
+            <div className="w-full px-4 sm:w-1/2 md:w-1/2 lg:w-2/12 xl:w-2/12">
               <div className="mb-12 lg:mb-16">
-                <h2 className="mb-10 text-xl font-bold text-black dark:text-white">
+                <h2 className="mb-8 text-xl font-bold text-black dark:text-white">
                   Support & Help
                 </h2>
                 <ul>
                   <li>
                     <p
                       onClick={redirectToWhatsApp}
-                      className="mb-4 inline-block cursor-pointer text-base text-body-color duration-300 hover:text-primary dark:text-body-color-dark dark:hover:text-primary"
+                      className="mb-3 inline-block cursor-pointer text-base text-body-color duration-300 hover:text-primary dark:text-body-color-dark dark:hover:text-primary"
                     >
                       Customer Support
                     </p>
+                  </li>
+                  <li>
+                    <Link
+                      href="/services"
+                      className="mb-3 inline-block text-base text-body-color duration-300 hover:text-primary dark:text-body-color-dark dark:hover:text-primary"
+                    >
+                      Semua Layanan
+                    </Link>
                   </li>
                 </ul>
               </div>

@@ -1,12 +1,14 @@
 import Link from "next/link";
 
+import { createMetadata } from "@/lib/seo";
 import { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Mafiin Cloud",
-  description: "Mafiin Cloud Konsultan",
-  // other metadata
-};
+export const metadata: Metadata = createMetadata({
+  title: "Sign Up",
+  description: "Halaman pendaftaran akun Mafiin Cloud.",
+  path: "/signup",
+  noIndex: true,
+});
 
 const SignupPage = () => {
   return (

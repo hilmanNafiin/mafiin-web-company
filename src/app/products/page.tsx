@@ -1,98 +1,149 @@
-import SingleBlog from "@/components/Blog/SingleBlog";
-import blogData from "@/components/Blog/blogData";
 import Breadcrumb from "@/components/Common/Breadcrumb";
-
+import SectionTitle from "@/components/Common/SectionTitle";
+import productDetailData from "@/components/Products/productDetailData";
+import { COMPANY_NAME, SITE_URL, createMetadata } from "@/lib/seo";
 import { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Mafiin Cloud",
-  description: "Mafiin Cloud Konsultan",
+export const metadata: Metadata = createMetadata({
+  title:
+    "Products - ERP Kelola Semua Mudah, MafiinCloudHost VPS & Progress Cloud",
+  description:
+    "Produk unggulan Mafiin Cloud: Kelola Semua Mudah (sistem ERP terintegrasi), MafiinCloudHost (layanan Cloud VPS NVMe SSD), dan Progress Cloud (aplikasi manajemen task karyawan).",
+  path: "/products",
+  keywords: [
+    "Kelola Semua Mudah",
+    "Aplikasi ERP Indonesia",
+    "MafiinCloudHost",
+    "Sewa VPS Indonesia",
+    "Cloud VPS NVMe SSD",
+    "Progress Cloud",
+    "Manajemen Task Karyawan",
+    "Monitoring Kinerja Karyawan",
+  ],
+});
+
+const productsSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Produk Unggulan Mafiin Cloud",
+  url: `${SITE_URL}/products`,
+  itemListElement: productDetailData.map((product, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    item: {
+      "@type": "SoftwareApplication",
+      name: product.title,
+      description: product.shortDescription,
+      url: product.ctaHref,
+      applicationCategory: product.badge,
+      provider: {
+        "@type": "Organization",
+        name: COMPANY_NAME,
+      },
+    },
+  })),
 };
 
-const Blog = () => {
+const ProductsPage = () => {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(productsSchema),
+        }}
+      />
       <Breadcrumb
         pageName="Products"
-        description="We offer a wide variety of applications for you to choose from. If you'd like to purchase one of our applications, or have specific needs and would like a custom application created, please don't hesitate to contact us. We're ready to help you create an application that meets your specifications."
+        description="Produk unggulan Mafiin Cloud meliputi solusi ERP Kelola Semua Mudah, layanan Cloud VPS MafiinCloudHost, dan aplikasi manajemen task karyawan Progress Cloud."
       />
 
-      <section className="pb-[120px] pt-[120px]">
+      <section className="pb-[120px] pt-16 md:pt-20 lg:pt-24">
         <div className="container">
-          <div className="-mx-4 flex flex-wrap justify-center">
-            {blogData.map((blog) => (
+          <SectionTitle
+            title="Produk Unggulan"
+            paragraph="Solusi produk siap pakai, manajemen produktivitas tim, dan infrastruktur cloud handal untuk mempercepat efisiensi bisnis Anda."
+            center
+          />
+
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+            {productDetailData.map((product) => (
               <div
-                key={blog.id}
-                className="w-full px-4 md:w-2/3 lg:w-1/2 xl:w-1/3"
+                key={product.slug}
+                id={product.anchorId}
+                className="scroll-mt-28 flex flex-col justify-between rounded-2xl border border-gray-200/70 bg-white p-8 shadow-one transition-all duration-300 hover:shadow-two dark:border-gray-700/60 dark:bg-gray-800/80"
               >
-                <SingleBlog blog={blog} />
+                <div>
+                  <div className="mb-5 flex items-center gap-4">
+                    <div className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-xl border border-blue-200/40 bg-blue-500/10 p-2 dark:border-blue-400/20 dark:bg-blue-400/10">
+                      <Image
+                        src={product.icon}
+                        alt={product.title}
+                        width={40}
+                        height={40}
+                        className={`h-10 w-10 object-contain ${
+                          product.iconDark ? "dark:hidden" : ""
+                        }`}
+                      />
+                      {product.iconDark && (
+                        <Image
+                          src={product.iconDark}
+                          alt={product.title}
+                          width={40}
+                          height={40}
+                          className="hidden h-10 w-10 object-contain dark:block"
+                        />
+                      )}
+                    </div>
+                    <span className="inline-block rounded-full bg-primary/10 px-4 py-1.5 text-xs font-semibold text-primary">
+                      {product.badge}
+                    </span>
+                  </div>
+                  <h3 className="mb-4 text-2xl font-bold text-black dark:text-white">
+                    {product.title}
+                  </h3>
+                  <p className="mb-6 text-base leading-relaxed text-body-color dark:text-body-color-dark">
+                    {product.shortDescription}
+                  </p>
+                  <ul className="mb-8 space-y-3">
+                    {product.highlights.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start text-sm font-medium text-dark dark:text-white/80"
+                      >
+                        <span className="mr-3 mt-1.5 h-2 w-2 flex-shrink-0 rounded-full bg-primary" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-4">
+                  <a
+                    href={product.ctaHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center rounded-sm bg-primary px-6 py-3 text-sm font-semibold text-white transition duration-300 hover:bg-primary/90"
+                  >
+                    {product.ctaLabel}
+                  </a>
+                  <Link
+                    href={`/products/${product.slug}`}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition-colors duration-300 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
+                  >
+                    <span>Lihat Detail</span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
               </div>
             ))}
           </div>
-
-          {/* <div className="-mx-4 flex flex-wrap" data-wow-delay=".15s">
-            <div className="w-full px-4">
-              <ul className="flex items-center justify-center pt-8">
-                <li className="mx-1">
-                  <a
-                    href="#0"
-                    className="flex h-9 min-w-[36px] items-center justify-center rounded-md bg-body-color bg-opacity-[15%] px-4 text-sm text-body-color transition hover:bg-primary hover:bg-opacity-100 hover:text-white"
-                  >
-                    Prev
-                  </a>
-                </li>
-                <li className="mx-1">
-                  <a
-                    href="#0"
-                    className="flex h-9 min-w-[36px] items-center justify-center rounded-md bg-body-color bg-opacity-[15%] px-4 text-sm text-body-color transition hover:bg-primary hover:bg-opacity-100 hover:text-white"
-                  >
-                    1
-                  </a>
-                </li>
-                <li className="mx-1">
-                  <a
-                    href="#0"
-                    className="flex h-9 min-w-[36px] items-center justify-center rounded-md bg-body-color bg-opacity-[15%] px-4 text-sm text-body-color transition hover:bg-primary hover:bg-opacity-100 hover:text-white"
-                  >
-                    2
-                  </a>
-                </li>
-                <li className="mx-1">
-                  <a
-                    href="#0"
-                    className="flex h-9 min-w-[36px] items-center justify-center rounded-md bg-body-color bg-opacity-[15%] px-4 text-sm text-body-color transition hover:bg-primary hover:bg-opacity-100 hover:text-white"
-                  >
-                    3
-                  </a>
-                </li>
-                <li className="mx-1">
-                  <span className="flex h-9 min-w-[36px] cursor-not-allowed items-center justify-center rounded-md bg-body-color bg-opacity-[15%] px-4 text-sm text-body-color">
-                    ...
-                  </span>
-                </li>
-                <li className="mx-1">
-                  <a
-                    href="#0"
-                    className="flex h-9 min-w-[36px] items-center justify-center rounded-md bg-body-color bg-opacity-[15%] px-4 text-sm text-body-color transition hover:bg-primary hover:bg-opacity-100 hover:text-white"
-                  >
-                    12
-                  </a>
-                </li>
-                <li className="mx-1">
-                  <a
-                    href="#0"
-                    className="flex h-9 min-w-[36px] items-center justify-center rounded-md bg-body-color bg-opacity-[15%] px-4 text-sm text-body-color transition hover:bg-primary hover:bg-opacity-100 hover:text-white"
-                  >
-                    Next
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div> */}
         </div>
       </section>
     </>
   );
 };
 
-export default Blog;
+export default ProductsPage;

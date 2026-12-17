@@ -1,3 +1,5 @@
+import { serviceFeatures } from "@/components/Features/featuresData";
+import productDetailData from "@/components/Products/productDetailData";
 import { Menu } from "@/types/menu";
 
 const menuData: Menu[] = [
@@ -14,16 +16,34 @@ const menuData: Menu[] = [
     newTab: false,
   },
   {
-    id: 33,
+    id: 3,
     title: "Products",
     path: "/products",
     newTab: false,
+    submenu: productDetailData.map((product, index) => ({
+      id: 31 + index,
+      title: product.menuTitle,
+      path: `/products/${product.slug}`,
+      newTab: false,
+    })),
   },
   {
-    id: 3,
+    id: 4,
+    title: "Services",
+    path: "/services",
+    newTab: false,
+    submenu: serviceFeatures.map((service) => ({
+      id: 40 + service.id,
+      title: service.title,
+      path: `/services/${service.slug}`,
+      newTab: false,
+    })),
+  },
+  {
+    id: 5,
     title: "Support",
     path: "https://api.whatsapp.com/send/?phone=6285718935040&text=Halo,+saya+ingin+menghubungi+Anda&type=phone_number&app_absent=0",
-    newTab: false,
+    newTab: true,
   },
   // {
   //   id: 4,

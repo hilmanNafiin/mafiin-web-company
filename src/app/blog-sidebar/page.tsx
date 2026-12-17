@@ -4,13 +4,15 @@ import TagButton from "@/components/Blog/TagButton";
 import NewsLatterBox from "@/components/Contact/NewsLatterBox";
 import Image from "next/image";
 
+import { createMetadata } from "@/lib/seo";
 import { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Mafiin Cloud",
-  description: "Mafiin Cloud Konsultan",
-  // other metadata
-};
+export const metadata: Metadata = createMetadata({
+  title: "Artikel & Informasi",
+  description: "Artikel dan informasi solusi digital Mafiin Cloud.",
+  path: "/blog-sidebar",
+  noIndex: true,
+});
 
 const BlogSidebarPage = () => {
   return (
