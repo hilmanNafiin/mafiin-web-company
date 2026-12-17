@@ -1,13 +1,16 @@
 import Breadcrumb from "@/components/Common/Breadcrumb";
 import Contact from "@/components/Contact";
 
+import { createMetadata } from "@/lib/seo";
 import { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Mafiin Cloud",
-  description: "Mafiin Cloud Konsultan",
-  // other metadata
-};
+export const metadata: Metadata = createMetadata({
+  title: "Kontak Kami",
+  description:
+    "Hubungi tim konsultan IT Mafiin Cloud untuk diskusi kebutuhan sistem ERP, Cloud VPS MafiinCloudHost, pembuatan website, aplikasi mobile, maupun layanan keamanan siber.",
+  path: "/contact",
+  keywords: ["Kontak Mafiin Cloud", "Konsultasi IT", "Support Mafiin Cloud"],
+});
 
 const ContactPage = () => {
   return (

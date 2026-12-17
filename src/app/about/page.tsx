@@ -4,13 +4,16 @@ import AboutSectionTwo from "@/components/About/AboutSectionTwo";
 import Breadcrumb from "@/components/Common/Breadcrumb";
 import Partners from "@/components/Partners";
 
+import { createMetadata } from "@/lib/seo";
 import { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: "Mafiin Cloud",
-  description: "This is About Page for Startup Nextjs Template",
-  // other metadata
-};
+export const metadata: Metadata = createMetadata({
+  title: "Tentang Kami",
+  description:
+    "Kenali Mafiin Cloud (PT Mafiin Solusi Indonesia), perusahaan IT konsultan dan partner transformasi digital terpercaya untuk sistem ERP, Cloud VPS, pengembangan aplikasi, dan keamanan siber.",
+  path: "/about",
+  keywords: ["Tentang Mafiin Cloud", "Profil PT Mafiin Solusi Indonesia"],
+});
 
 const AboutPage = () => {
   return (

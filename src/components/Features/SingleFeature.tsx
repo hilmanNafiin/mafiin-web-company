@@ -1,14 +1,16 @@
 "use client";
 
 import { Feature } from "@/types/feature";
+import Link from "next/link";
 import { useState } from "react";
 
 interface SingleFeatureProps {
   feature: Feature;
   index?: number;
+  href?: string;
 }
 
-const SingleFeature = ({ feature, index = 0 }: SingleFeatureProps) => {
+const SingleFeature = ({ feature, index = 0, href }: SingleFeatureProps) => {
   const { icon, title, paragraph } = feature;
   const [isHovered, setIsHovered] = useState(false);
 
@@ -78,6 +80,18 @@ const SingleFeature = ({ feature, index = 0 }: SingleFeatureProps) => {
         <p className="text-base font-medium leading-relaxed text-gray-500 transition-colors duration-300 dark:text-gray-400">
           {paragraph}
         </p>
+
+        {href && (
+          <div className="mt-5">
+            <Link
+              href={href}
+              className="inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors duration-300 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
+            >
+              <span>Lihat Detail Layanan</span>
+              <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+        )}
       </div>
 
       {/* Tailwind Custom Animations - Add to global.css */}

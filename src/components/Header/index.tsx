@@ -1,4 +1,5 @@
 "use client";
+import { Menu } from "@/types/menu";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -37,6 +38,20 @@ const Header = () => {
   };
 
   const usePathName = usePathname();
+  const closeMenu = () => {
+    setNavbarOpen(false);
+    setOpenIndex(-1);
+  };
+  const isSubmenuActive = (submenu?: Menu[]) =>
+    submenu?.some((item) => {
+      const basePath = item.path?.split("#")[0];
+      if (!basePath) return false;
+      return (
+        usePathName === basePath ||
+        (basePath.startsWith("/services/") && usePathName === "/services") ||
+        (basePath.startsWith("/products/") && usePathName === "/products")
+      );
+    });
 
   return (
     <>
@@ -58,14 +73,14 @@ const Header = () => {
               >
                 <Image
                   src="/images/logo/MB.png"
-                  alt="logo"
+                  alt="Mafiin Cloud Logo"
                   width={140}
                   height={30}
                   className="w-16 dark:hidden"
                 />
                 <Image
                   src="/images/logo/MB.png"
-                  alt="logo"
+                  alt="Mafiin Cloud Logo"
                   width={100}
                   height={10}
                   className="cropped-image hidden w-16 rounded-lg dark:block"
@@ -106,26 +121,39 @@ const Header = () => {
                 >
                   <ul className="block lg:flex lg:space-x-12">
                     {menuData.map((menuItem, index) => (
-                      <li key={index} className="group relative">
-                        {menuItem.path ? (
-                          <Link
-                            href={menuItem.path}
-                            className={`flex py-2 text-base lg:mr-0 lg:inline-flex lg:px-0 lg:py-6 ${
-                              usePathName === menuItem.path
-                                ? "text-primary dark:text-white"
-                                : "text-dark hover:text-primary dark:text-white/70 dark:hover:text-white"
-                            }`}
-                          >
-                            {menuItem.title}
-                          </Link>
-                        ) : (
+                      <li key={menuItem.id} className="group relative">
+                        {menuItem.submenu ? (
                           <>
-                            <p
-                              onClick={() => handleSubmenu(index)}
-                              className="flex cursor-pointer items-center justify-between py-2 text-base text-dark group-hover:text-primary dark:text-white/70 dark:group-hover:text-white lg:mr-0 lg:inline-flex lg:px-0 lg:py-6"
+                            <div
+                              className={`flex items-center justify-between py-2 text-base group-hover:text-primary dark:group-hover:text-white lg:mr-0 lg:inline-flex lg:px-0 lg:py-6 ${
+                                usePathName === menuItem.path ||
+                                isSubmenuActive(menuItem.submenu)
+                                  ? "text-primary dark:text-white"
+                                  : "text-dark dark:text-white/70"
+                              }`}
                             >
-                              {menuItem.title}
-                              <span className="pl-3">
+                              {menuItem.path ? (
+                                <Link
+                                  href={menuItem.path}
+                                  onClick={closeMenu}
+                                  className="flex-1 hover:text-primary dark:hover:text-white"
+                                >
+                                  {menuItem.title}
+                                </Link>
+                              ) : (
+                                <span
+                                  onClick={() => handleSubmenu(index)}
+                                  className="flex-1 cursor-pointer"
+                                >
+                                  {menuItem.title}
+                                </span>
+                              )}
+                              <button
+                                type="button"
+                                onClick={() => handleSubmenu(index)}
+                                aria-label={`Toggle ${menuItem.title} submenu`}
+                                className="pl-3 focus:outline-none"
+                              >
                                 <svg width="25" height="24" viewBox="0 0 25 24">
                                   <path
                                     fillRule="evenodd"
@@ -134,24 +162,55 @@ const Header = () => {
                                     fill="currentColor"
                                   />
                                 </svg>
-                              </span>
-                            </p>
+                              </button>
+                            </div>
                             <div
-                              className={`submenu relative left-0 top-full rounded-sm bg-white transition-[top] duration-300 group-hover:opacity-100 dark:bg-dark lg:invisible lg:absolute lg:top-[110%] lg:block lg:w-[250px] lg:p-4 lg:opacity-0 lg:shadow-lg lg:group-hover:visible lg:group-hover:top-full ${
+                              className={`submenu relative left-0 top-full rounded-sm bg-white transition-[top] duration-300 group-hover:opacity-100 dark:bg-dark lg:invisible lg:absolute lg:top-[110%] lg:block lg:w-[270px] lg:p-4 lg:opacity-0 lg:shadow-lg lg:group-hover:visible lg:group-hover:top-full ${
                                 openIndex === index ? "block" : "hidden"
                               }`}
                             >
-                              {menuItem.submenu.map((submenuItem, index) => (
+                              {menuItem.submenu.map((submenuItem) => (
                                 <Link
-                                  href={submenuItem.path}
-                                  key={index}
-                                  className="block rounded py-2.5 text-sm text-dark hover:text-primary dark:text-white/70 dark:hover:text-white lg:px-3"
+                                  href={submenuItem.path || "#"}
+                                  key={submenuItem.id}
+                                  target={
+                                    submenuItem.newTab ? "_blank" : undefined
+                                  }
+                                  rel={
+                                    submenuItem.newTab
+                                      ? "noopener noreferrer"
+                                      : undefined
+                                  }
+                                  onClick={closeMenu}
+                                  className={`block rounded py-2.5 text-sm hover:text-primary dark:hover:text-white lg:px-3 ${
+                                    usePathName === submenuItem.path
+                                      ? "font-semibold text-primary dark:text-white"
+                                      : "text-dark dark:text-white/70"
+                                  }`}
                                 >
                                   {submenuItem.title}
                                 </Link>
                               ))}
                             </div>
                           </>
+                        ) : (
+                          <Link
+                            href={menuItem.path || "#"}
+                            target={menuItem.newTab ? "_blank" : undefined}
+                            rel={
+                              menuItem.newTab
+                                ? "noopener noreferrer"
+                                : undefined
+                            }
+                            onClick={closeMenu}
+                            className={`flex py-2 text-base lg:mr-0 lg:inline-flex lg:px-0 lg:py-6 ${
+                              usePathName === menuItem.path
+                                ? "text-primary dark:text-white"
+                                : "text-dark hover:text-primary dark:text-white/70 dark:hover:text-white"
+                            }`}
+                          >
+                            {menuItem.title}
+                          </Link>
                         )}
                       </li>
                     ))}

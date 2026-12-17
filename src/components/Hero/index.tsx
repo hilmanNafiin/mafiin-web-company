@@ -1,6 +1,8 @@
 "use client";
-import Cloud from "../Lottie/cloud";
-import Clouds from "../Lottie/cloudsWhite";
+import dynamic from "next/dynamic";
+
+const Cloud = dynamic(() => import("../Lottie/cloud"), { ssr: false });
+const Clouds = dynamic(() => import("../Lottie/cloudsWhite"), { ssr: false });
 
 const Hero = () => {
   return (
@@ -22,7 +24,9 @@ const Hero = () => {
 
                   {/* Text Section */}
                   <div className="m-auto text-center md:ml-6 md:text-left">
-                    <p className="text-3xl font-bold">Mafiin Cloud</p>
+                    <h1 className="text-3xl font-bold text-black dark:text-white">
+                      Mafiin Cloud
+                    </h1>
                     <p className="p-2 text-justify text-gray-500">
                       <span className="font-bold">Mafiin Cloud</span> adalah
                       layanan teknologi yang dikembangkan oleh{" "}
